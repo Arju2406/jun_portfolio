@@ -106,7 +106,19 @@ Apache needs `mod_rewrite` enabled and a restart after editing `httpd.conf`. If 
 ## Deploying the site
 
 - **GitHub Pages (automatic):** `.github/workflows/pages.yml` runs on every push to `main` that touches `public/portfolio/**`. It copies `index.html`, `icons.js` and `scenes.js` into a static artifact, switches `ENQUIRY_URL` to `''` (Gmail / mail-app / copy fallback mode) and deploys to <https://arju2406.github.io/jun_portfolio/>.
-- **Full Laravel deployment (with server-side email):** deploy the repository to a PHP 8.3+ host (cPanel/VPS or a Laravel-friendly service) with the web root pointed at `public/`, set the `APP_*`, `DB_*` and `MAIL_*` environment variables (see Email above) and keep `ENQUIRY_URL='/jun_portfolio/api/enquiry'` (or `/api/enquiry` at a domain root).
+- **Full Laravel deployment (with server-side email):** deploy the repository to a PHP 8.3+ host with the web root pointed at `public/`, set the `APP_*`, `DB_*` and `MAIL_*` environment variables (see Email above) and keep `ENQUIRY_URL='/jun_portfolio/api/enquiry'` (or `/api/enquiry` at a domain root).
+- **Render (Docker):** the repo includes a `Dockerfile`, `docker/` (Apache vhost + entrypoint that listens on Render's `$PORT`) and a `render.yaml` Blueprint for a free web service named `jun-portfolio` in the Singapore region.
+
+### Deploying on Render
+
+1. In the Render Dashboard choose **New → Blueprint** and connect this GitHub repo (or run the Render API / CLI against the repo).
+2. Render reads `render.yaml` and builds the `Dockerfile`. Two secrets are marked `sync: false` and must be provided:
+   - `APP_KEY` — generate with `php artisan key:generate --show`
+   - `MAIL_PASSWORD` — the Gmail app password for `larjun2406@gmail.com`
+3. Deploy. Render serves the app at the service URL (for example `https://jun-portfolio.onrender.com`); set `APP_URL` to that URL in the service's Environment settings.
+4. Check `GET /up` returns 200 and send an enquiry from the live site.
+
+The Docker image serves the app at the domain root: it removes `RewriteBase /jun_portfolio/` from `public/.htaccess` and switches `ENQUIRY_URL` to `/api/enquiry` during the build. Runtime settings come from `render.yaml`: `APP_ENV=production`, `APP_DEBUG=false`, cookie sessions, file cache, sync queue, logs to stderr, and Gmail SMTP. Free Render services spin down after idle time and wake on the next request.
 
 ## Tests
 
