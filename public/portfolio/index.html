@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Arjun L portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Arjun L, a full stack developer. Visitors spin a 3D ring of technology logos around his portrait, press keycap-style skill icons, and rotate live 3D models of eight projects, work experience, education, an enquiry form and a chat-style enquiry pop-up. Deep wine, ivory and marigold look with gold reflections and a skills globe.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light;--wine:#3f0a1d;--deep:#2a0512;--ivory:#fdf4e4;--sand:#f3e2c4;--gold:#f2a922;--teal:#0d5a5e;--ink:#2b0d16;--soft:#6a4650}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--wine);color:var(--ivory);font:17px/1.6 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(34px,5vw,52px);font-weight:700}h3{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+p{margin:0;max-width:66ch}a{color:inherit}ul{margin:0;padding:0;list-style:none}
+.band{padding:clamp(56px,8vw,112px) max(5vw,18px)}.in{max-width:1200px;margin:auto}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:99px;border:2px solid var(--gold);font:700 16px Figtree,sans-serif;text-decoration:none;cursor:pointer;background:none;color:inherit;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}.btn.f{background:var(--gold);color:var(--deep)}
+.ib{position:relative;display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;border:2px solid var(--gold);background:none;color:inherit;cursor:pointer;text-decoration:none;transition:transform .2s,background .2s,color .2s}
+.ib:hover{background:var(--gold);color:var(--deep);transform:translateY(-3px)}.ib svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}.ib svg.fill{fill:currentColor;stroke:none}
+.ib em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);background:var(--wine);color:var(--ivory);font:500 14px/1.2 Figtree,sans-serif;padding:7px 12px;border-radius:8px;white-space:nowrap}.ib em:empty{display:none}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:9;background:var(--deep);padding:0 max(5vw,18px)}
+nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:62px}
+nav b{font:700 23px "Bodoni Moda",Georgia,serif;white-space:nowrap}
+nav div div{display:flex;gap:clamp(12px,2.4vw,30px)}nav a{text-decoration:none;font-weight:500;font-size:16px;line-height:44px}
+nav div div{align-items:center}.eq{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border:0;border-radius:99px;background:var(--gold);color:var(--deep);font:700 16px Figtree,sans-serif;cursor:pointer;white-space:nowrap}.eq:hover{background:#ffc65c}.eq svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a:hover{color:var(--gold)}@media(max-width:560px){nav .in{gap:10px}nav a{font-size:15px}nav .x{display:none}.eq{padding:0 13px;font-size:15px;gap:6px}}
+</style>
+<nav><div class="in"><b>Arjun L</b><div><a href="#skills">Skills</a><a href="#projects">Projects</a><a class="x" href="#experience">Experience</a><a class="x" href="#contact">Contact</a><button class="eq" type="button" data-chat><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8L7 21.500v-4H4A1.500 1.500 0 0 1 2.500 16V7A1.500 1.500 0 0 1 4 5.500z"/><path d="M7.500 11.500h.01M12 11.500h.01M16.500 11.500h.01" stroke-width="2.600"/></svg>Enquiry</button></div></div></nav>
+
+<style>
+#top{position:relative;overflow:hidden;background:radial-gradient(circle at 72% 48%,#7d1a38,var(--wine) 58%)}
+#top .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:center;min-height:min(760px,calc(100vh - 62px));gap:8px}
+#top .band{padding-block:0}
+h1{font-size:clamp(60px,9.5vw,128px);font-weight:700;letter-spacing:-.02em}
+#top h2{font:500 clamp(21px,2.3vw,28px)/1.3 Figtree,sans-serif;color:var(--gold);margin:14px 0 18px}
+#top .go{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+#stage{position:relative;height:min(700px,84vh);margin-right:-3vw}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+#stage img{position:absolute;left:50%;top:50%;width:min(56%,320px);transform:translate(-50%,-50%);border-radius:50%;border:8px solid var(--gold)}
+#stage.on img{visibility:hidden}
+#tip{position:absolute;left:0;top:0;opacity:0;pointer-events:none;background:var(--ivory);color:var(--ink);font-weight:700;font-size:15px;padding:4px 14px;border-radius:99px;white-space:nowrap;transition:opacity .15s}
+@media(min-width:821px){h1{text-shadow:0 1px 0 #f7cf80,0 2px 0 #eebb5b,0 3px 0 #e0a43a,0 4px 0 #c98a24,0 5px 0 #ae7318,0 6px 0 #8f5c12,0 16px 26px #14020999}}
+@media(max-width:820px){#top .in{grid-template-columns:minmax(0,1fr);padding-top:36px;gap:0}#stage{height:min(100vw,600px);margin:0 -4vw}}
+</style>
+<header id="top"><div class="band"><div class="in">
+<div>
+<h1>Arjun L</h1>
+<h2>Full stack software developer in Chennai, India</h2>
+<p>I build web platforms and mobile app APIs with Laravel, Next.js and Python microservices, from the first screen to the live Linux server.</p>
+<div class="go"><a class="btn f" href="#projects">See my projects</a><a class="ib" href="https://github.com/Arju2406" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 1.500a10.500 10.500 0 0 0-3.320 20.460c.525.097.717-.228.717-.506 0-.25-.009-.91-.014-1.787-2.921.635-3.537-1.408-3.537-1.408-.478-1.213-1.166-1.536-1.166-1.536-.953-.652.072-.638.072-.638 1.054.074 1.609 1.082 1.609 1.082.936 1.605 2.457 1.141 3.056.873.095-.678.366-1.141.666-1.404-2.332-.265-4.784-1.166-4.784-5.190 0-1.146.41-2.083 1.081-2.818-.108-.265-.469-1.333.103-2.779 0 0 .882-.282 2.888 1.076a10.060 10.060 0 0 1 5.258 0c2.005-1.358 2.885-1.076 2.885-1.076.574 1.446.213 2.514.105 2.779.673.735 1.080 1.672 1.080 2.818 0 4.034-2.456 4.921-4.795 5.181.377.325.713.965.713 1.945 0 1.404-.013 2.536-.013 2.881 0 .28.189.608.722.505A10.500 10.500 0 0 0 12 1.500z"/></svg></a></div>
+</div>
+<div id="stage"><img id="face" alt="Portrait of Arjun L"><span id="tip" aria-hidden="true"></span></div>
+</div></div></header>
+
+<style>
+#facts{background:var(--gold);color:var(--deep);padding-block:clamp(28px,4vw,48px)}
+#facts .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+#facts b{display:block;font:700 clamp(24px,2.8vw,34px)/1.1 "Bodoni Moda",Georgia,serif;margin-bottom:6px}#facts span{font-size:16px;line-height:1.4;display:block}
+@media(max-width:760px){#facts .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="facts" class="band"><div class="in">
+<div><b>8 products</b><span>Warranty, deals, jobs, property, shopping, meat, schools and mills</span></div>
+<div><b>4 gateways</b><span>Razorpay, Stripe, CommercePay and Noon Payments</span></div>
+<div><b>AI and OCR</b><span>Chatbots, invoice scanning and face login in Python</span></div>
+<div><b>Live servers</b><span>AWS EC2, Linux, SSH and scheduled cron jobs</span></div>
+</div></section>
+
+<style>
+#skills{background:var(--ivory);color:var(--ink)}
+.m{position:relative;touch-action:pan-y;cursor:grab;user-select:none}.m canvas{position:absolute;inset:0;width:100%;height:100%}
+.hd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:24px;margin-bottom:24px}.hd p{margin-top:14px;color:var(--soft)}.hd .m:not(.live){display:none}.hd .m{height:clamp(320px,38vw,480px);margin-block:-40px}
+@media(max-width:760px){.hd{grid-template-columns:minmax(0,1fr)}.hd .m{height:92vw;margin-block:-8px}}
+.g{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px 28px;padding:26px 0;border-top:1px solid #dcc49c;align-items:start}
+.g h4{margin:0;font:700 22px/1.2 "Bodoni Moda",Georgia,serif;padding-top:12px}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:16px 14px;perspective:900px}
+.key{position:relative;height:118px;border-radius:16px;background:#fff;border:1px solid #e3cfa9;box-shadow:0 9px 0 #d9bd8a,0 18px 20px -8px #8a5a2a66;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:8px;text-align:center;font-weight:500;font-size:14px;line-height:1.2;transition:transform .18s,box-shadow .18s;transform-style:preserve-3d}
+.key img,.key svg{width:42px;height:42px;transition:transform .25s}
+.key svg{fill:none;stroke:#8c1d3f;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+@media(hover:hover){.key:hover{transform:translateY(6px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));box-shadow:0 3px 0 #d9bd8a,0 8px 12px -4px #8a5a2a88}.key:hover img,.key:hover svg{transform:translateZ(36px) scale(1.18)}}
+@media(max-width:760px){.g{grid-template-columns:minmax(0,1fr)}.g h4{padding:0}.keys{grid-template-columns:repeat(auto-fill,minmax(94px,1fr))}}
+</style>
+<section id="skills" class="band"><div class="in">
+<div class="hd"><div><h2>The tools I build with</h2><p>Every language, framework and service I use at work, grouped by where it sits in the stack. Drag the globe to spin it.</p></div><div class="m" data-m="globe" role="img" aria-label="Rotating globe covered in technology logos"></div></div>
+<div id="groups"></div>
+</div></section>
+
+<style>
+#projects{background:var(--wine)}
+.p{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center;margin-top:clamp(48px,7vw,96px)}
+.p:nth-of-type(even) .sc{order:2}
+.sc{perspective:1100px}
+.sc>div{border-radius:26px;overflow:hidden;box-shadow:0 30px 50px -18px #14020999;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.sc svg{display:block;width:100%;height:auto}.live svg{visibility:hidden}.sc .m::after{content:"";position:absolute;inset:0;border-radius:26px;box-shadow:inset 0 0 0 2px #f2a92266,inset 0 40px 60px -40px #ffffff66;pointer-events:none}
+.p h3+p{color:var(--gold);font-weight:500;margin:8px 0 18px}
+.p li{padding-left:24px;position:relative;margin-bottom:10px}.p li::before{content:"";position:absolute;left:2px;top:.6em;width:9px;height:9px;background:var(--gold);transform:rotate(45deg)}
+.st{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.st span{display:flex;align-items:center;gap:8px;background:var(--ivory);color:var(--ink);border-radius:10px;padding:6px 12px 6px 8px;font-size:15px;font-weight:500}
+.st img,.st svg{width:22px;height:22px}.st svg{fill:none;stroke:#8c1d3f;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@keyframes bob{50%{transform:translateY(-9px)}}.bob{animation:bob 3.4s ease-in-out infinite}.bob.b{animation-delay:-1.2s}.bob.c{animation-delay:-2.3s}
+@keyframes pulse{0%{transform:scale(.35);opacity:.9}100%{transform:scale(1);opacity:0}}.pulse{animation:pulse 2.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes scan{0%,100%{transform:translate(0,0)}50%{transform:translate(-104px,60px)}}.scan{animation:scan 3.6s ease-in-out infinite}
+@keyframes run{to{stroke-dashoffset:-48}}.run{animation:run 1.6s linear infinite}
+@supports(animation-timeline:view()){@keyframes rise{from{transform:perspective(1200px) rotateX(16deg) translateY(70px)}to{transform:none}}.p,.g,.xp{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 85%;transform-origin:50% 100%}}
+@media(max-width:760px){.p{grid-template-columns:minmax(0,1fr)}.p:nth-of-type(even) .sc{order:0}}
+</style>
+<section id="projects" class="band"><div class="in"><h2>Projects</h2><div id="list"></div></div></section>
+
+<style>
+#experience{background:var(--teal)}
+.xp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,5vw,72px);margin-top:36px}
+.rk{height:340px;margin-top:20px}.rk:not(.live){display:none}.xp h3{font-size:clamp(26px,3vw,34px)}.xp>div>p{margin-top:8px}.xp .w{color:#ffd68a;font-weight:700}
+.xp ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 32px}.xp li b{display:block;font-size:19px;margin-bottom:2px}
+.ed{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px;margin-top:64px;padding-top:36px;border-top:1px solid #ffffff55}.ed h2{grid-column:1/-1;font-size:clamp(28px,3.4vw,38px)}.ed b{font-size:20px;display:block}
+@media(max-width:760px){.xp,.xp ul,.ed{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="experience" class="band"><div class="in">
+<h2>Work experience</h2>
+<div class="xp"><div><h3>Software Developer</h3><p>Smarther Technologies Private Limited</p><p class="w">July 2025 to present, full-time</p><div class="m rk" data-m="rack" role="img" aria-label="Server rack with technology tiles circling it"></div></div>
+<ul>
+<li><b>Web applications</b>Laravel back ends with Blade templates, and fast Next.js front ends.</li>
+<li><b>APIs and integrations</b>RESTful APIs, payment gateways and third-party services.</li>
+<li><b>Python microservices</b>OCR, chatbot and face login services connected to Laravel.</li>
+<li><b>Notifications and real time</b>Firebase OTP, push, SMTP mail, webhooks, WebSockets and cron jobs.</li>
+<li><b>Live deployment</b>Linux servers maintained over SSH with PEM key access.</li>
+<li><b>Front-end quality</b>Responsive UI, lighter assets and email templates that hold up across clients.</li>
+</ul></div>
+<div class="ed"><h2>Education</h2>
+<div><b>M.Sc Computer Science</b>Karpagam Academy of Higher Education, 2022 to 2024</div>
+<div><b>B.Sc Computer Science</b>St Joseph Arts and Science College, 2019 to 2022</div></div>
+</div></section>
+
+<style>
+#contact{background:var(--ivory);color:var(--ink)}#contact .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,88px);align-items:start}
+#contact h2+p{margin-top:16px;color:var(--soft)}#mail{display:inline-block;font:700 clamp(21px,2.3vw,28px)/1.2 "Bodoni Moda",Georgia,serif;margin:26px 0;overflow-wrap:anywhere;text-decoration-color:var(--gold);text-underline-offset:6px}
+.go{display:flex;flex-wrap:wrap;gap:12px}
+#ask,#done{background:var(--wine);color:var(--ivory);border-radius:26px;padding:clamp(22px,4vw,44px);box-shadow:0 10px 0 #1d030c,0 34px 44px -18px #14020999}
+#ask{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}#ask>*{grid-column:1/-1}#ask .h{grid-column:auto}
+#ask[hidden],#done[hidden]{display:none}#ask label{display:block;font-weight:700;margin-bottom:7px}#ask label i{font-style:normal;font-weight:400;color:#e5c4ae}
+#ask input,#ask textarea{width:100%;min-height:50px;border-radius:12px;border:2px solid #b98a5a;background:var(--ivory);color:var(--ink);font:500 17px/1.5 Figtree,sans-serif;padding:11px 14px}#ask textarea{min-height:132px;resize:vertical}
+#ask [aria-invalid=true]{border-color:#ff7d95}.er{color:#ffc2cc;font-size:15px;display:block}.pk{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.pk button{min-height:44px;border-radius:99px;border:1px solid #d9a866;background:none;color:inherit;font:500 15px Figtree,sans-serif;padding:0 15px;cursor:pointer}.pk button:hover{background:var(--gold);color:var(--deep)}
+#ask .btn,#done .btn{justify-content:center}#web{position:absolute;left:-9999px}#done pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#2a0512;border-radius:12px;padding:16px;font:500 15px/1.6 Figtree,sans-serif;margin:18px 0}#done p{margin-top:10px}
+footer{background:var(--deep);padding:26px max(5vw,18px);font-size:15px}footer .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-right:84px}
+@media(max-width:760px){#contact .in{grid-template-columns:minmax(0,1fr)}#ask .h{grid-column:1/-1}}
+</style>
+<section id="contact" class="band"><div class="in">
+<div><h2>Tell me about your project</h2><p>Share what you want to build and how to reach you. You can also write to me directly.</p><a id="mail" href="mailto:larjun2406@gmail.com">larjun2406@gmail.com</a>
+<div class="go"><button class="ib" id="copy" type="button" aria-label="Copy email address" title="Copy email address"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2.500"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><em role="status"></em></button><a class="ib" href="https://github.com/Arju2406" aria-label="GitHub profile" title="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 1.500a10.500 10.500 0 0 0-3.320 20.460c.525.097.717-.228.717-.506 0-.25-.009-.91-.014-1.787-2.921.635-3.537-1.408-3.537-1.408-.478-1.213-1.166-1.536-1.166-1.536-.953-.652.072-.638.072-.638 1.054.074 1.609 1.082 1.609 1.082.936 1.605 2.457 1.141 3.056.873.095-.678.366-1.141.666-1.404-2.332-.265-4.784-1.166-4.784-5.190 0-1.146.41-2.083 1.081-2.818-.108-.265-.469-1.333.103-2.779 0 0 .882-.282 2.888 1.076a10.060 10.060 0 0 1 5.258 0c2.005-1.358 2.885-1.076 2.885-1.076.574 1.446.213 2.514.105 2.779.673.735 1.080 1.672 1.080 2.818 0 4.034-2.456 4.921-4.795 5.181.377.325.713.965.713 1.945 0 1.404-.013 2.536-.013 2.881 0 .28.189.608.722.505A10.500 10.500 0 0 0 12 1.500z"/></svg></a></div></div>
+<div>
+<form id="ask" novalidate>
+<div><label for="ptitle">Project title or type</label><input id="ptitle" name="title" maxlength="120" autocomplete="off" aria-describedby="e-ptitle"><span class="er" id="e-ptitle"></span><div class="pk" id="picks"></div></div>
+<div class="h"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" maxlength="20" autocomplete="tel" aria-describedby="e-phone"><span class="er" id="e-phone"></span></div>
+<div class="h"><label for="email">Email <i>(optional)</i></label><input id="email" name="email" type="email" maxlength="150" autocomplete="email" aria-describedby="e-email"><span class="er" id="e-email"></span></div>
+<div><label for="about">About the project</label><textarea id="about" name="description" maxlength="1500" aria-describedby="e-about"></textarea><span class="er" id="e-about"></span></div>
+<div id="web" aria-hidden="true"><input id="website" name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div>
+<button class="btn f" id="send" type="submit">Send enquiry</button><span class="er" id="e-send" role="alert"></span>
+</form>
+<div id="done" hidden tabindex="-1"><h3 id="dt"></h3><p id="dp"></p><pre id="dm"></pre>
+<div class="go" id="ways"><a class="btn f" id="gm" target="_blank" rel="noopener">Send with Gmail</a><a class="btn" id="ml">Use my email app</a><button class="btn" id="cp" type="button">Copy enquiry</button></div>
+<p><button class="btn" id="back" type="button">Edit enquiry</button></p></div>
+</div>
+</div></section>
+<style>
+#fab{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:20;width:64px;height:64px;border-radius:50%;border:3px solid var(--ivory);background:radial-gradient(circle at 34% 26%,#ffdf98,var(--gold) 52%,#c97f10);color:var(--deep);box-shadow:0 6px 0 #8f5c12,0 16px 24px -4px #14020999;display:grid;place-items:center;cursor:pointer;transition:transform .18s,box-shadow .18s}
+#fab:hover{transform:translateY(3px);box-shadow:0 3px 0 #8f5c12,0 9px 14px -4px #14020999}#fab svg,#chat svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round;stroke-linejoin:round}
+#chat{position:fixed;right:max(18px,env(safe-area-inset-right));bottom:0;z-index:21;width:384px;height:min(600px,calc(100dvh - 78px));display:flex;flex-direction:column;background:#fffaf1;color:var(--ink);border-radius:16px 16px 0 0;overflow:hidden;box-shadow:0 0 0 1px #d9bd8a,0 -8px 60px #14020988;transform-origin:92% 100%;animation:pop .32s cubic-bezier(.2,.9,.3,1.150)}
+#chat[hidden],#fab[hidden]{display:none}@keyframes pop{from{transform:perspective(900px) rotateX(-24deg) translateY(90px) scale(.86)}}
+#chat header{display:flex;align-items:center;gap:12px;background:var(--wine);color:var(--ivory);padding:10px 8px 10px 14px}#chat header>span{position:relative;flex:none}#chat header img{display:block;width:44px;height:44px;border-radius:50%;border:2px solid var(--gold)}
+#chat header div{flex:1;line-height:1.25;font-size:14px}#chat header b{display:block;font-size:17px}
+#chat header button{width:44px;height:44px;border:0;border-radius:50%;background:none;color:inherit;display:grid;place-items:center;cursor:pointer}#chat header button:hover{background:#ffffff22}#chat header svg{width:23px;height:23px}
+#log{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:18px 14px 12px;display:flex;flex-direction:column;gap:10px}
+#log .who{display:flex;gap:12px;align-items:center;padding-bottom:16px;border-bottom:1px solid #ead8b8;margin-bottom:6px;font-size:15px;line-height:1.35;color:var(--soft)}#log .who img{width:64px;height:64px;border-radius:50%}#log .who b{display:block;color:var(--ink);font-size:18px}
+.b{max-width:84%;padding:10px 14px;border-radius:4px 16px 16px 16px;background:var(--sand);font-size:16px;line-height:1.4;white-space:pre-wrap;overflow-wrap:anywhere;align-self:flex-start}.b.me{align-self:flex-end;background:var(--teal);color:#fff;border-radius:16px 4px 16px 16px}.b.no{background:#fbdce0;color:#7d1532}
+.chg{align-self:flex-end;margin-top:-6px;min-height:32px;border:0;background:none;color:var(--soft);font:500 14px Figtree,sans-serif;text-decoration:underline;cursor:pointer;padding:4px}
+.b.ty{display:flex;gap:5px;padding:15px 16px}.ty i{width:7px;height:7px;border-radius:50%;background:var(--soft);animation:bob 1s infinite}.ty i+i{animation-delay:.15s}.ty i+i+i{animation-delay:.3s}
+.qk{display:flex;flex-wrap:wrap;gap:8px}.qk>*{display:inline-flex;align-items:center;min-height:44px;padding:0 15px;border:1.500px solid var(--teal);border-radius:99px;background:none;color:var(--teal);font:700 15px Figtree,sans-serif;text-decoration:none;cursor:pointer}.qk>*:hover,.qk .f{background:var(--teal);color:#fff}
+#bar{display:flex;align-items:flex-end;gap:8px;border-top:1px solid #ead8b8;padding:10px 10px max(10px,env(safe-area-inset-bottom));background:#fffaf1}#bar[hidden]{display:none}
+#say{flex:1;resize:none;height:46px;max-height:120px;border:0;border-radius:14px;background:#f4e7cf;color:var(--ink);font:500 16px/1.4 Figtree,sans-serif;padding:12px 14px}#bar button{flex:none;width:46px;height:46px;border:0;border-radius:50%;background:var(--gold);color:var(--deep);display:grid;place-items:center;cursor:pointer}#bar button svg{width:23px;height:23px}
+@media(max-width:560px){#chat{inset:0;width:auto;height:100dvh;border-radius:0}}
+</style>
+<button id="fab" type="button" data-chat aria-label="Open enquiry chat" title="Send an enquiry"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.500h16a1.500 1.500 0 0 1 1.500 1.500v9a1.500 1.500 0 0 1-1.500 1.500h-8L7 21.500v-4H4A1.500 1.500 0 0 1 2.500 16V7A1.500 1.500 0 0 1 4 5.500z"/><path d="M7.500 11.500h.01M12 11.500h.01M16.500 11.500h.01" stroke-width="2.600"/></svg></button>
+<section id="chat" role="dialog" aria-label="Enquiry chat" hidden>
+<header><span><img class="av" alt=""></span><div><b>Arjun L</b>Project enquiry</div><button id="shut" type="button" aria-label="Close chat" title="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
+<div id="log" role="log" aria-live="polite" tabindex="0"></div>
+<form id="bar"><textarea id="say" rows="1" aria-label="Your answer"></textarea><button type="submit" aria-label="Send answer" title="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3L10.500 13.500M21 3l-6.500 18-4-7.500L3 9.500z"/></svg></button></form>
+</section>
+<footer><div class="in"><span>Arjun L, Velachery, Chennai</span><a class="ib" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.500 11.500L12 5l6.500 6.500"/></svg></a></div></footer>
+
+<script src="icons.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+$('#face').src=ICONS.me;
+
+/* ---------- icons: brand logos come from ICONS, concepts are line glyphs ---------- */
+const G={
+ vps:'<rect x="3" y="4" width="18" height="6.500" rx="1.500"/><rect x="3" y="13.500" width="18" height="6.500" rx="1.500"/><path d="M7 7.250h.01M7 16.750h.01M11 7.250h6M11 16.750h6"/>',
+ scrape:'<path d="M20.500 11A8.500 8.500 0 1 0 11 20.500M3 12h9M12 3.500c-4.500 4.500-4.500 12 0 17M12 3.500c2 2 3.200 4.500 3.400 7.500M18 14v7m-3-3l3 3 3-3"/>',
+ gavel:'<path d="M13.500 3.500l7 7M11 6l7 7M12.300 4.700l-4 4 7 7 4-4M10.500 11.500L3.500 18.500l2 2 7-7M12 21h9"/>',
+ people:'<circle cx="12" cy="5.500" r="2.500"/><circle cx="5" cy="17.500" r="2.500"/><circle cx="19" cy="17.500" r="2.500"/><circle cx="12" cy="13.500" r="1.500"/><path d="M12 8v4M10.700 14.300l-3.500 2M13.300 14.300l3.500 2"/>',
+ rest:'<path d="M8 6l-5 6 5 6M16 6l5 6-5 6M13.500 4l-3 16"/>',
+ micro:'<path d="M12 3l4 2.300v4.600L12 12.200 8 9.900V5.300zM7 12.500l4 2.300v4.600l-4 2.300-4-2.300v-4.600zM17 12.500l4 2.300v4.600l-4 2.300-4-2.300v-4.600z"/>',
+ queue:'<rect x="3" y="4" width="13" height="4" rx="1"/><rect x="3" y="10" width="13" height="4" rx="1"/><rect x="3" y="16" width="13" height="4" rx="1"/><path d="M20 5v13m-2-2.500l2 2.500 2-2.500"/>',
+ push:'<path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/><circle cx="18" cy="5" r="2.500" fill="#f2a922"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 7 9-7"/>',
+ hook:'<circle cx="12" cy="6" r="3"/><circle cx="5.500" cy="17" r="3"/><circle cx="18.500" cy="17" r="3"/><path d="M10.500 8.600L7 14.400M13.500 8.600l3.500 5.800M8.500 17h7"/>',
+ socket:'<path d="M3 9h15l-4-4M21 15H6l4 4"/>',
+ map:'<path d="M12 21s6-6 6-11a6 6 0 0 0-12 0c0 5 6 11 6 11z"/><circle cx="12" cy="10" r="2"/><path d="M3 21h4m10 0h4"/>',
+ card:'<rect x="2.500" y="5" width="19" height="14" rx="2.500"/><path d="M2.500 10h19M6 15h4"/>',
+ bot:'<rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13v1M15 13v1M2 12v3M22 12v3"/><circle cx="12" cy="3.500" r="1"/>',
+ ocr:'<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M8 9h8M12 9v7"/>',
+ face:'<path d="M3 8V4h4M17 4h4v4M21 16v4h-4M7 20H3v-4M9 9v1.500M15 9v1.500M8.500 14.500c2 2 5 2 7 0"/>',
+ ssh:'<circle cx="8" cy="8" r="4.500"/><path d="M11.300 11.300L20 20M16 16l2.500-2.500M18.500 18.500L20.500 16.500"/>',
+ cron:'<circle cx="12" cy="13" r="8"/><path d="M12 8.500V13l3 2M9 2h6"/>',
+ term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M12.500 15H17"/>',
+ file:'<path d="M5 3h9l5 5v13H5zM14 3v5h5M8.500 13l-2 2 2 2M15.500 13l2 2-2 2"/>'};
+const icon=k=>ICONS[k]?`<img src="${ICONS[k]}" alt="">`:`<svg viewBox="0 0 24 24" aria-hidden="true">${G[k]}</svg>`;
+const groups=[
+ ['Front end','html HTML|css CSS|js JavaScript|ts TypeScript|react React|next Next.js|tailwind Tailwind CSS|bootstrap Bootstrap|jquery jQuery|file Blade templates'],
+ ['Back end','php PHP|laravel Laravel|python Python|django Django|node Node.js|rest REST APIs|micro Microservices|queue Queue jobs'],
+ ['Database','mysql MySQL|mongodb MongoDB|phpmyadmin phpMyAdmin'],
+ ['Real time and integrations','firebase Firebase OTP|push Push and bulk alerts|mail SMTP mail|hook Webhooks|socket WebSockets|whatsapp WhatsApp API (Meta)|map Live maps, geofencing'],
+ ['Payment gateways','razorpay Razorpay|stripe Stripe|card CommercePay (Malaysia)|card Noon Payments (UAE)'],
+ ['AI and OCR','openrouter OpenRouter|bot AI chatbots|ocr Tesseract OCR|face Face login|scrape Web scraping'],
+ ['Server and Linux','linux Linux|aws AWS EC2|vps VPS hosting|ssh SSH, PEM keys|cron Cron jobs'],
+ ['Tools','vscode VS Code|git Git|github GitHub|postman Postman|term Bitvise SSH|filezilla FileZilla']];
+const cut=s=>{const i=s.indexOf(' ');return[s.slice(0,i),s.slice(i+1)]};
+$('#groups').innerHTML=groups.map(([t,l])=>`<div class="g"><h4>${t}</h4><div class="keys">${l.split('|').map(s=>{const[k,n]=cut(s);return`<div class="key">${icon(k)}<span>${n}</span></div>`}).join('')}</div></div>`).join('');
+
+/* ---------- isometric scenes ---------- */
+const U=22,at=(x,y,z=0)=>[260+(x-y)*U*.866,120+(x+y)*U*.5-z*U].map(n=>+n.toFixed(1));
+const poly=(pts,f,o='')=>`<polygon points="${pts.map(p=>at(...p).join()).join(' ')}" fill="${f}" ${o}/>`;
+const top_=(x,y,z,w,d,f,o)=>poly([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],f,o);
+const box=(x,y,z,w,d,h,[a,b,c])=>poly([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],b)+poly([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],c)+top_(x,y,z+h,w,d,a);
+const shade=(x,y,w,d)=>top_(x,y,0,w,d,'#000','opacity=".18"');
+const pin=(x,y,z,f,t='')=>{const[a,b]=at(x,y,z);return`<ellipse cx="${a}" cy="${b}" rx="8" ry="4" opacity=".25"/><g class="bob ${'abc'[(x|0)%3]}"><path d="M${a} ${b-4}c-6-14-20-20-20-36a20 20 0 0 1 40 0c0 16-14 22-20 36z" fill="${f}"/><circle cx="${a}" cy="${b-40}" r="13" fill="#fff"/>${t?`<text x="${a}" y="${b-35}" text-anchor="middle" font-size="14" font-weight="700" fill="#2b0d16">${t}</text>`:`<path d="M${a-6} ${b-40}l4 5 8-9" fill="none" stroke="#0d5a5e" stroke-width="3.500"/>`}</g>`};
+const tree=(x,y)=>{const[a,b]=at(x,y);return`<rect x="${a-2}" y="${b-12}" width="4" height="12" fill="#6b3b20"/><circle cx="${a}" cy="${b-22}" r="13" fill="#2f8f62"/><circle cx="${a-4}" cy="${b-26}" r="7" fill="#56b483"/>`};
+const W=['#fff8ea','#e9d3ab','#cfae78'],R=['#e4476b','#b52a4c','#8c1d3f'],Y=['#ffc957','#f2a922','#c97f10'],T=['#2ba0a3','#147478','#0d5a5e'],K=['#4a1a2a','#2a0512','#1b030b'];
+const wins=(x,y,z,w,d,h,nz)=>{let s='';for(let k=0;k<nz;k++){const q=z+.5+k*(h-.3)/nz,e=.55;for(let i=0;i<2;i++){const m=x+.3+i*(w-.2)/2,n=y+.3+i*(d-.2)/2;s+=poly([[m,y+d,q],[m+e,y+d,q],[m+e,y+d,q+e],[m,y+d,q+e]],'#ffe3a1')+poly([[x+w,n,q],[x+w,n+e,q],[x+w,n+e,q+e],[x+w,n,q+e]],'#ffd06b')}}return s};
+const shop=(x,y,c)=>shade(x+.4,y+.6,2.600,2.600)+box(x,y,0,2.200,2.200,1.600,W)+poly([[x+.3,y+2.200,0],[x+1,y+2.200,0],[x+1,y+2.200,1.100],[x+.3,y+2.200,1.100]],'#4a1a2a')+box(x-.15,y-.15,1.600,2.600,2.600,.45,c);
+const lines=(x,y,z,w,n,f)=>Array.from({length:n},(_,i)=>top_(x,y+i*.85,z,w*(i%3==2?.6:1),.32,f)).join('');
+const scene=(bg,s)=>`<svg viewBox="0 0 520 400" role="img" aria-hidden="true"><rect width="520" height="400" fill="${bg}"/>${s}</svg>`;
+const S={
+warranty(){const[a,b]=at(6.200,5.800,4.600);return scene('#f2a922',shade(1.200,2.200,6,9)+box(1,1.500,0,5.500,8.500,.5,K)+top_(1.300,1.900,.5,4.900,7.700,'#fdf4e4')+top_(1.700,2.300,.5,4.100,1.800,'#2ba0a3')+lines(1.700,4.800,.5,4.100,5,'#d9bd8a')
+ +`<g class="bob">${top_(2.200,1.800,3,5,6.500,'#fff')+lines(2.700,2.500,3,4,6,'#c9a4ae')}<g class="scan" style="${still?'':'transform:translate(0,0)'}">${top_(2,1.900,3.050,5.400,.25,'#e4476b')}</g></g>`
+ +`<g class="bob b"><path d="M${a+70} ${b-22}l34 12v26c0 24-16 38-34 46-18-8-34-22-34-46v-26z" fill="#0d5a5e"/><path d="M${a+70} ${b-22}l34 12v26c0 24-16 38-34 46z" fill="#147478"/><path d="M${a+54} ${b+18}l12 13 21-25" fill="none" stroke="#fdf4e4" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g>`)},
+deals(){const[a,b]=at(6,6.200);return scene('#0d5a5e',box(0,0,-.5,11,11,.5,['#7cc7b8','#3b9187','#2b7570'])+top_(4.700,0,0,1.300,11,'#fdf4e4')+top_(0,5,0,11,1.300,'#fdf4e4')
+ +`<ellipse class="pulse" cx="${a-14}" cy="${b-18}" rx="150" ry="82" fill="#f2a922" opacity=".4"/>`+tree(.8,4.200)+shop(1.200,.8,R)+shop(7.400,1,Y)+shop(.9,7.400,T)+shop(7.500,7.300,R)+tree(10.300,5)
+ +`<circle cx="${a-14}" cy="${b-18}" r="9" fill="#e4476b" stroke="#fff" stroke-width="4"/>`+pin(2.300,1.900,2.200,'#f2a922','%')+pin(8.500,2.100,2.200,'#e4476b','%')+pin(2,8.500,2.200,'#f2a922','%')+pin(8.600,8.400,2.200,'#0d5a5e','%'))},
+jobs(){const card=(z,c,k)=>`<g class="bob ${k}">${box(1.500,1.500,z,7,7,.3,c)+top_(2.100,2.100,z+.3,1.700,1.700,'#f2a922')+top_(4.300,2.200,z+.3,3.500,.45,'#4a1a2a')+top_(4.300,3.100,z+.3,2.400,.4,'#c9a4ae')+lines(2.100,4.700,z+.3,5.700,4,'#dcc49c')}</g>`;const[a,b]=at(7,7,4.900);
+ return scene('#e4476b',shade(2,2.600,7.500,7.500)+card(0,T,'')+card(2,Y,'b')+card(4,W,'c')+`<g class="bob c"><circle cx="${a+26}" cy="${b-6}" r="30" fill="#0d5a5e"/><path d="M${a+12} ${b-6}l10 12 20-23" fill="none" stroke="#fdf4e4" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>`)},
+estate(){return scene('#8fd0d6',box(0,0,-.5,11,11,.5,['#a9d694','#c39a62','#9b7443'])+top_(0,5.200,0,11,1.200,'#f3e2c4')+tree(.8,1)+shade(2.400,1.500,3.300,3)+box(2,1,0,2.600,2.600,5.300,W)+wins(2,1,0,2.600,2.600,5.300,4)+box(1.850,.85,5.300,2.900,2.900,.3,R)
+ +shade(6.800,1.700,3.300,3)+box(6.400,1.300,0,2.600,2.600,3.600,Y)+wins(6.400,1.300,0,2.600,2.600,3.600,3)+tree(10,1.200)+tree(1.200,7.600)
+ +shade(3.300,7.800,4,3)+box(3,7.200,0,3.400,2.800,1.900,W)+wins(3,7.200,0,3.400,2.800,1.900,1)+poly([[2.700,10.300,1.900],[6.700,10.300,1.900],[6.700,8.600,3.700],[2.700,8.600,3.700]],R[0])+poly([[6.700,10.300,1.900],[6.700,6.900,1.900],[6.700,8.600,3.700]],R[2])
+ +tree(8.600,8)+tree(9.700,9.600)+pin(4.700,8.600,4,'#0d5a5e'))},
+mill(){return scene('#e4476b',box(0,0,-.5,11,11,.5,['#f3d9a4','#cfa463','#a97f43'])+shade(1.500,1.500,6,3)+box(1,1,0,5.500,2.600,2.400,W)+wins(1,1,0,5.500,2.600,2.400,2)+box(.8,.8,2.400,5.900,3,.4,T)+box(7.500,1,0,1.500,1.500,3.600,Y)+box(9.300,1,0,1.300,1.500,3,Y)+tree(10,4.500)+box(1,6.500,0,7,1.200,.6,K)+box(1.600,6.600,.6,1,.9,.9,['#ecc88d','#d9ae69','#b98a48'])+box(3.800,6.600,.6,1,.9,.9,['#ecc88d','#d9ae69','#b98a48'])+box(6,6.600,.6,1,.9,.9,['#ecc88d','#d9ae69','#b98a48'])+tree(1.500,9.500)+tree(9,9)+pin(4,2.500,3.200,'#0d5a5e'))},
+meat(){const[a,b]=at(2,2,4);return scene('#0d5a5e',shade(1.200,2.200,8,8)+box(1,1.500,0,8.500,8.500,.6,R)+box(2,3,.6,3.800,6,.4,K)+top_(2.300,3.300,1,3.200,5.400,'#fdf4e4')+top_(2.600,3.700,1,2,.8,'#fff')+top_(3.300,4.900,1,1.900,.8,'#f2a922')+top_(2.600,6.100,1,2.200,.8,'#fff')+box(6.500,4,.6,2.600,3.600,.3,['#c98a4e','#a56a34','#8a5427'])+box(6.900,4.600,.9,1.800,2.300,.4,['#e4476b','#ffe6d2','#e9c4ac'])+pin(4,3,3,'#f2a922','₹'))},
+school(){return scene('#f2a922',box(0,0,-.5,11,11,.5,['#a9d694','#c39a62','#9b7443'])+top_(4.600,4,0,1.600,7,'#f3e2c4')+tree(1,5)+shade(1.500,1.500,8.500,3)+box(1,1,0,9,2.600,2.200,W)+wins(1,1,0,3.400,2.600,2.200,2)+wins(6.600,1,0,3.400,2.600,2.200,2)+box(.8,.8,2.200,9.400,3,.3,R)+box(4.200,1,0,2.400,3.200,3.800,Y)+box(4,.8,3.800,2.800,3.600,.4,R)+tree(9.500,6)+tree(2,8.500)+tree(8.500,9)+pin(5.400,8,0,'#0d5a5e'))},
+shop(){const r=[[2.200,3.200],[2.200,5.700],[5.700,5.700],[5.700,8.700],[9.300,8.700]],d='M'+r.map(p=>at(...p).join(' ')).join('L'),[a,b]=at(2.200,3.200);
+ return scene('#fdf4e4',box(0,0,-.5,11,11,.5,['#f3d9a4','#cfa463','#a97f43'])+top_(1.600,0,0,1.200,11,'#fff8ea')+top_(0,5.100,0,11,1.200,'#fff8ea')+top_(5.100,0,0,1.200,11,'#fff8ea')+top_(5.100,8.100,0,5.900,1.200,'#fff8ea')
+ +poly([[.6,2.200,0],[4,1,0],[10.300,2,0],[10.500,10.300,0],[4,10.400,0],[.7,7.500,0]],'#2ba0a3',`fill-opacity=".22" stroke="#0d5a5e" stroke-width="3" stroke-dasharray="9 7" class="run"`)
+ +shop(7,1.800,T)+tree(4.200,3.500)+tree(3.700,8.200)+`<path d="${d}" fill="none" stroke="#e4476b" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="14 10" class="run"/>`
+ +shop(-.6,.4,R).replace(/^/,'')+tree(9.300,6.900)+`<g>${(()=>{const o=at(0,0),q=box(-.6,-.45,.15,1.200,.9,.9,Y)+box(-.6+1.200,-.45,.15,.5,.9,.6,K);return`<g transform="translate(${-o[0]} ${-o[1]})">${q}</g>`})()}${still?`<animateMotion path="M${a} ${b}" dur="1s" fill="freeze"/>`:`<animateMotion path="${d}" dur="8s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;.46;.54;1" calcMode="linear"/>`}</g>`+pin(9.300,8.700,0,'#0d5a5e'))}};
+const projects=[
+ ['warranty','Warranty Tracker','Warranty tracking app and website',['Stores products and tracks their warranties on web and mobile.','Reads product and warranty details from scanned invoices with Python and Tesseract OCR.','Cron jobs check the remaining period and trigger expiry reminders.','Face login in Python, plus an AI chatbot on the OpenRouter API.'],'laravel Laravel|python Python|ocr Tesseract OCR|openrouter OpenRouter|cron Cron jobs|mysql MySQL'],
+ ['deals','Deals','Location-based deals, offers and ads',['Vendors list offers and ads, shown to users by country and location.','Listings run on a timer and expire automatically, with many branches per vendor.','Bulk notifications go out through Laravel queue jobs, with SMTP mail.','A Python chatbot finds better deals nearby, and OCR captures deal data.'],'laravel Laravel|python Python|ocr Tesseract OCR|queue Queue jobs|mail SMTP|mysql MySQL'],
+ ['jobs','Job App','Recruitment platform, 2026 to present, in development',['Job posting, search, application tracking, resume builder and career guidance.','Razorpay payments for job boosting and background verification.','Admin controls for users and listings, with an AI mock interview planned.'],'next Next.js|node Node.js|ts TypeScript|mysql MySQL|razorpay Razorpay|tailwind Tailwind CSS'],
+ ['estate','Real Estate Site','Verified property listings, 2025',['Buyers explore verified plots, apartments, villas and commercial property.','A verification system confirms that each listing is authentic.','Inquiries connect buyers directly with property owners.'],'laravel Laravel|mysql MySQL|js JavaScript|bootstrap Bootstrap|html HTML|css CSS'],
+ ['shop','E-commerce App','Shopping, services and delivery, 2025',['Customers, vendors, service providers and partners each get their own app and workflow.','Live order tracking draws the driver\'s route as a map polyline.','Geofencing sets up the zones each driver delivers in.','Vendors manage inventory, pricing and orders in one place.'],'laravel Laravel|phpmyadmin phpMyAdmin|map Map polylines|map Geofencing|socket Live tracking'],
+ ['meat','Meat App','Meat e-commerce with a bargaining bot',['Customers bargain with a bot, and the final price is agreed in the chat.','The backend sets a minimum selling price, so the bot never sells below it.','Abnormal offers are caught, and the bot questions the customer before going on.','Customers can also buy through a WhatsApp bot built on the Meta WhatsApp API.'],'laravel Laravel|phpmyadmin phpMyAdmin|bot Bargaining bot|whatsapp WhatsApp API (Meta)|rest Pricing rules'],
+ ['school','Multi-School App','One platform for exams, notices and parents across schools',['Creates and manages MCQ exams.','Sends bulk notifications to all schools at once, including leave messages.','Keeps report card data for each student.','Arranges parent-teacher meetings and manages the visitor traffic on the day.'],'laravel Laravel|phpmyadmin phpMyAdmin|file MCQ exams|push Bulk notifications|mail Leave messages|cron Meeting scheduling'],
+ ['mill','Mills App','Machinery marketplace, app and website for the milling industry',['Millers buy machines and spares, request quotations and book service.','Manufacturers sell machinery and spares, and receive and follow up quotations from millers.','Dealers sell spares, and servicers handle the machine and spare jobs that admin assigns.','A networking feed, like social media, connects everyone in the trade.','Used machinery is sold through an auction flow.','Cron jobs send escalation mails over SMTP.'],'laravel Laravel|phpmyadmin phpMyAdmin|cron Cron jobs|mail SMTP|gavel Auctions|people Networking feed']];
+$('#list').innerHTML=projects.map(([k,n,s,l,t])=>`<article class="p"><div class="sc"><div class="m" data-m="${k}">${S[k]()}</div></div><div><h3>${n}</h3><p>${s}</p><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul><div class="st">${t.split('|').map(x=>{const[i,m]=cut(x);return`<span>${icon(i)}${m}</span>`}).join('')}</div></div></article>`).join('');
+
+/* ---------- pointer tilt ---------- */
+if(!still&&matchMedia('(hover:hover)').matches)for(const[sel,m]of[['.key',16],['.sc',12]])document.querySelectorAll(sel).forEach(e=>{
+ e.addEventListener('pointermove',v=>{const r=e.getBoundingClientRect();e.style.setProperty('--ry',((v.clientX-r.left)/r.width-.5)*m+'deg');e.style.setProperty('--rx',(.5-(v.clientY-r.top)/r.height)*m+'deg')});
+ e.addEventListener('pointerleave',()=>{e.style.removeProperty('--rx');e.style.removeProperty('--ry')})});
+/* ---------- enquiry form ----------
+   ENQUIRY_URL empty: the visitor sends the ready-written enquiry from their own email.
+   ENQUIRY_URL set (own server): it is posted there and the server emails it. */
+const ENQUIRY_URL='/jun_portfolio/api/enquiry',TO='larjun2406@gmail.com',val=i=>$('#'+i).value.trim();
+$('#picks').innerHTML=['Web application','Mobile app API','E-commerce','AI chatbot','WhatsApp bot','OCR scanning'].map(t=>`<button type="button">${t}</button>`).join('');
+$('#picks').addEventListener('click',e=>{if(e.target.matches('button')){$('#ptitle').value=e.target.textContent;$('#ptitle').dispatchEvent(new Event('input',{bubbles:true}))}});
+/* phone fields accept digits, spaces, ( ) - and an optional leading + only */
+const cleanPhone=s=>{let r='';for(const c of s.replace(/[^\d\s()+-]/g,'')){if(c==='+'){if(!r)r+=c}else r+=c}return r};
+const scrubPhone=el=>{const v=el.value,c=cleanPhone(v);if(v===c)return false;const p=cleanPhone(v.slice(0,el.selectionStart??v.length)).length;el.value=c;const at=Math.min(p,c.length);el.setSelectionRange(at,at);return true};
+const rules={ptitle:v=>v?'':'Add a title or pick a project type.',phone:v=>/^\+?[\d\s()-]+$/.test(v)&&/^\d{8,15}$/.test(v.replace(/\D/g,''))?'':'Enter a phone number with 8 to 15 digits.',email:v=>!v||/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'':'Check this email address, or leave it empty.',about:v=>v.length>9?'':'Describe the project in a few words.'};
+const test=i=>{const m=rules[i](val(i));$('#e-'+i).textContent=m;$('#'+i).setAttribute('aria-invalid',!!m);return!m};
+Object.keys(rules).forEach(i=>$('#'+i).addEventListener('input',()=>{if(i==='phone')scrubPhone($('#phone'));if($('#'+i).getAttribute('aria-invalid')==='true')test(i)}));
+const letter=()=>{const msg=`Project: ${val('ptitle')}\nPhone: ${val('phone')}\n${val('email')?`Email: ${val('email')}\n`:''}\n${val('about')}`,q='su='+encodeURIComponent('Project enquiry: '+val('ptitle'))+'&body='+encodeURIComponent(msg);return{msg,gm:'https://mail.google.com/mail/?view=cm&fs=1&to='+TO+'&'+q,ml:'mailto:'+TO+'?subject='+q.slice(3)}};
+const post=async()=>{try{return(await fetch(ENQUIRY_URL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({title:val('ptitle'),phone:val('phone'),email:val('email')||null,description:val('about'),website:$('#website').value})})).ok}catch{return false}};
+const put=(i,v)=>{$('#'+i).value=v;$('#'+i).dispatchEvent(new Event('input',{bubbles:true}))},clear=()=>Object.keys(rules).forEach(i=>put(i,''));
+const show=(t,p,m,ways)=>{$('#dt').textContent=t;$('#dp').textContent=p;$('#dm').textContent=m;$('#ways').hidden=!ways;$('#ways').style.display=ways?'':'none';$('#back').textContent=ways?'Edit enquiry':'Send another enquiry';$('#ask').hidden=true;$('#done').hidden=false;$('#done').focus({preventScroll:true});$('#done').scrollIntoView({block:'center'})};
+$('#ask').addEventListener('submit',async e=>{e.preventDefault();$('#e-send').textContent='';const bad=Object.keys(rules).filter(i=>!test(i));if(bad[0])return $('#'+bad[0]).focus();
+ const m=letter();
+ if(ENQUIRY_URL){const b=$('#send');b.disabled=true;b.textContent='Sending';if(await post()){clear();show('Enquiry sent','Thank you. I will get back to you soon.',m.msg,false)}else $('#e-send').textContent='The enquiry could not be sent. Please try again, or email '+TO+'.';b.disabled=false;b.textContent='Send enquiry';return}
+ $('#gm').href=m.gm;$('#ml').href=m.ml;show('One last step','Your enquiry is written. Choose how to send it to '+TO+'.',m.msg,true)});
+$('#back').addEventListener('click',()=>{$('#done').hidden=true;$('#ask').hidden=false;$('#ptitle').focus()});
+$('#cp').addEventListener('click',async()=>{const b=$('#cp');try{await navigator.clipboard.writeText('To: '+TO+'\n'+$('#dm').textContent);b.textContent='Enquiry copied'}catch{b.textContent='Select the text to copy'}setTimeout(()=>b.textContent='Copy enquiry',2200)});
+$('#copy').addEventListener('click',async e=>{const m=e.currentTarget.querySelector('em');try{await navigator.clipboard.writeText(TO);m.textContent='Email copied'}catch{m.textContent='Select the address to copy'}setTimeout(()=>m.textContent='',2200)});
+
+/* ---------- enquiry chat: asks the form's four questions one by one and fills the same fields ---------- */
+{
+const box=$('#chat'),log=$('#log'),say=$('#say'),bar=$('#bar');
+const ask={ptitle:'Hi, thanks for stopping by. What would you like to build? Type a title or pick one.',phone:'What phone number can I reach you on?',email:'And your email address? You can skip this one.',about:'Tell me a little about the project: what it should do and who will use it.'},keys=Object.keys(ask);
+let skip=false,edit=null,wait=0,from=null,sent=false,asked='',active=null;
+document.querySelectorAll('.av').forEach(i=>i.src=ICONS.me);
+const el=(c,t,tag='div')=>{const d=document.createElement(tag);d.className=c;if(t)d.textContent=t;log.append(d);return d};
+const quick=l=>{const d=el('qk');l.forEach(([t,f,c])=>{const b=document.createElement(typeof f==='string'?'a':'button');b.textContent=t;if(c)b.className=c;if(typeof f==='string'){b.href=f;if(f.startsWith('https')){b.target='_blank';b.rel='noopener'}}else{b.type='button';b.onclick=()=>f(b)}d.append(b)});return d};
+const ok=k=>k==='email'?(val(k)?!rules.email(val(k)):skip):!rules[k](val(k));
+const next=()=>edit||keys.find(k=>!ok(k));
+const draw=bad=>{const now=next();active=now;log.replaceChildren();const w=el('who'),im=new Image;im.src=ICONS.me;im.alt='';const x=document.createElement('div'),n=document.createElement('b');n.textContent='Arjun L';x.append(n,'Full stack software developer, Chennai');w.append(im,x);
+ if(sent){el('b','Thank you, your enquiry is sent. I will get back to you soon.');quick([['Start a new enquiry',()=>{sent=false;skip=false;draw()}]]);bar.hidden=true;return}
+ for(const k of keys){if(k===now)break;if(!ok(k))continue;el('b',ask[k]);el('b me',val(k)||'Skipped');const e=el('chg','Edit','button');e.type='button';e.setAttribute('aria-label','Edit '+{ptitle:'project title',phone:'phone number',email:'email',about:'description'}[k]);e.onclick=()=>{edit=k;asked='';draw();say.value=val(k);grow()}}
+ bar.hidden=!now;
+ const rest=()=>{if(now){el('b',ask[now]);if(bad){el('b me',bad);el('b no',rules[now](bad)||'Please type an answer.')}
+   if(now==='ptitle')quick([...$('#picks').children].map(b=>[b.textContent,()=>take(b.textContent)]));if(now==='email')quick([['Skip email',()=>{put('email','');skip=true;edit=null;draw()}]]);
+   say.inputMode={phone:'tel',email:'email'}[now]||'text';say.maxLength={ptitle:120,phone:20,email:150,about:1500}[now];say.placeholder={ptitle:'Project title or type',phone:'Phone number',email:'Email address',about:'About the project'}[now];if(bad)say.select();else if(!matchMedia('(pointer:coarse)').matches)say.focus()}
+  else{const m=letter();el('b',ENQUIRY_URL?'All set. Shall I send this enquiry?':'All set. Your enquiry is written, so choose how to send it to me.');
+   if(ENQUIRY_URL)quick([['Send enquiry',async b=>{b.disabled=true;b.textContent='Sending';if(await post()){clear();sent=true;draw()}else{b.disabled=false;b.textContent='Try again';el('b no','That did not go through. You can also email '+TO+'.');log.scrollTop=1e6}},'f']]);
+   else quick([['Send with Gmail',m.gm,'f'],['Use my email app',m.ml],['Copy enquiry',async b=>{try{await navigator.clipboard.writeText('To: '+TO+'\n'+m.msg);b.textContent='Enquiry copied'}catch{b.textContent='Copy not allowed here'}setTimeout(()=>b.textContent='Copy enquiry',2200)}]])}
+  log.scrollTop=1e6};
+ clearTimeout(wait);const id=now||'end';if(still||asked===id)rest();else{const t=el('b ty');t.innerHTML='<i></i><i></i><i></i>';log.scrollTop=1e6;wait=setTimeout(()=>{t.remove();rest()},550)}asked=id};
+const take=v=>{const k=next();if(!k)return;v=v.trim();if(!v||rules[k](v))return draw(v||' ');put(k,v);if(k==='email')skip=false;edit=null;say.value='';grow();draw()};
+const grow=()=>{say.style.height='46px';say.style.height=Math.min(120,Math.max(46,say.scrollHeight))+'px'};
+const shut=()=>{box.hidden=true;$('#fab').hidden=false;edit=null;(from||$('#fab')).focus()};
+document.querySelectorAll('[data-chat]').forEach(b=>b.addEventListener('click',()=>{if(!box.hidden)return shut();from=b;box.hidden=false;$('#fab').hidden=true;asked='';draw();$('#shut').focus({preventScroll:true})}));
+$('#shut').addEventListener('click',shut);box.addEventListener('keydown',e=>{if(e.key==='Escape')shut()});
+say.addEventListener('input',()=>{if(active==='phone')scrubPhone(say);grow()});say.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();take(say.value);return}if(active==='phone'&&e.key.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!/[\d\s()\-]/.test(e.key)&&!(e.key==='+'&&say.selectionStart===0&&say.selectionEnd===0&&!say.value.includes('+')))e.preventDefault()});
+bar.addEventListener('submit',e=>{e.preventDefault();take(say.value)});
+}
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="scenes.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
