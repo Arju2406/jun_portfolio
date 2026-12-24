@@ -17,10 +17,8 @@ RUN composer install --no-dev --no-interaction --no-scripts --no-autoloader --pr
 
 COPY . .
 
-# Render serves the app at the domain root: remove the local /jun_portfolio sub-folder settings
+# Render serves the app at the domain root: drop the local /jun_portfolio sub-folder RewriteBase
 RUN sed -i '/RewriteBase \/jun_portfolio\//d' public/.htaccess \
-    && sed -i "s|'/jun_portfolio/api/enquiry'|'/api/enquiry'|" public/portfolio/index.html \
-    && grep -q "ENQUIRY_URL='/api/enquiry'" public/portfolio/index.html \
     && composer dump-autoload --no-dev --optimize --no-interaction \
     && mkdir -p storage/logs storage/framework/cache/data storage/framework/sessions storage/framework/views bootstrap/cache \
     && touch database/database.sqlite \

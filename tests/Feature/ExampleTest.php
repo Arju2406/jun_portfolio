@@ -6,13 +6,22 @@ use Tests\TestCase;
 
 class ExampleTest extends TestCase
 {
-    public function test_the_root_url_redirects_to_the_portfolio(): void
+    public function test_the_portfolio_is_served_at_the_root(): void
     {
-        $this->get('/')->assertRedirect('/portfolio/index.html');
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('<title>Arjun L portfolio</title>', false);
     }
 
-    public function test_the_portfolio_page_is_served(): void
+    public function test_the_portfolio_assets_live_in_the_public_root(): void
     {
-        $this->assertFileExists(public_path('portfolio/index.html'));
+        foreach (['index.html', 'icons.js', 'scenes.js'] as $file) {
+            $this->assertFileExists(public_path($file));
+        }
+    }
+
+    public function test_old_portfolio_urls_redirect_to_the_root(): void
+    {
+        $this->get('/portfolio/index.html')->assertRedirect('/');
     }
 }

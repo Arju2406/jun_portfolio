@@ -4,7 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - 'public/portfolio/**'
+      - 'public/index.html'
+      - 'public/icons.js'
+      - 'public/scenes.js'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -27,14 +29,9 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp public/portfolio/index.html public/portfolio/icons.js public/portfolio/scenes.js _site/
-          # GitHub Pages only serves static files (no PHP/Laravel). Use the page's built-in
-          # "Send with Gmail / Use my email app / Copy enquiry" fallback instead of the API.
-          if ! grep -q "ENQUIRY_URL='/jun_portfolio/api/enquiry'" _site/index.html; then
-            echo "ENQUIRY_URL pattern not found in index.html" >&2
-            exit 1
-          fi
-          sed -i "s|ENQUIRY_URL='/jun_portfolio/api/enquiry'|ENQUIRY_URL=''|" _site/index.html
+          cp public/index.html public/icons.js public/scenes.js _site/
+          # On *.github.io there is no PHP backend, so index.html automatically falls back to
+          # "Send with Gmail / Use my email app / Copy enquiry". No build-time rewrite needed.
 
       - name: Configure Pages
         uses: actions/configure-pages@v6

@@ -287,7 +287,8 @@ if(!still&&matchMedia('(hover:hover)').matches)for(const[sel,m]of[['.key',16],['
 /* ---------- enquiry form ----------
    ENQUIRY_URL empty: the visitor sends the ready-written enquiry from their own email.
    ENQUIRY_URL set (own server): it is posted there and the server emails it. */
-const ENQUIRY_URL='/jun_portfolio/api/enquiry',TO='larjun2406@gmail.com',val=i=>$('#'+i).value.trim();
+/* GitHub Pages has no PHP backend; XAMPP serves under /jun_portfolio, Render at the domain root. */
+const ENQUIRY_URL=location.hostname.endsWith('.github.io')?'':(location.pathname.startsWith('/jun_portfolio')?'/jun_portfolio':'')+'/api/enquiry',TO='larjun2406@gmail.com',val=i=>$('#'+i).value.trim();
 $('#picks').innerHTML=['Web application','Mobile app API','E-commerce','AI chatbot','WhatsApp bot','OCR scanning'].map(t=>`<button type="button">${t}</button>`).join('');
 $('#picks').addEventListener('click',e=>{if(e.target.matches('button')){$('#ptitle').value=e.target.textContent;$('#ptitle').dispatchEvent(new Event('input',{bubbles:true}))}});
 /* phone fields accept digits, spaces, ( ) - and an optional leading + only */

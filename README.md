@@ -1,25 +1,25 @@
 ﻿# Arjun L — Portfolio (Laravel 13)
 
-Personal portfolio of **Arjun L**, full stack software developer in Chennai: an interactive 3D portfolio front end with an enquiry form and a chat-style enquiry assistant, backed by a Laravel 13 API that emails each enquiry.
+Personal portfolio of **Arjun L**, full stack software developer in Chennai: an interactive 3D portfolio front end with an enquiry form and a chat-style enquiry assistant, backed by a Laravel 13 API.
 
-**Live site (static front end):** <https://arju2406.github.io/jun_portfolio/>
-
-GitHub Pages only serves static files, so the live site runs the portfolio page in static mode: the enquiry form/chat uses its built-in **Send with Gmail / Use my email app / Copy enquiry** fallback because PHP/Laravel cannot execute on GitHub Pages. The Laravel API version runs locally and on any PHP host.
+- **Live (full Laravel app):** <https://jun-portfolio.onrender.com/> — single-page portfolio at the domain root, API at `/api/enquiry`
+- **Static mirror (GitHub Pages):** <https://arju2406.github.io/jun_portfolio/>
 
 ## Features
 
 - Interactive 3D portfolio built with Three.js — skills globe, keycap skills and 3D project showcases
+- Single-page site served at `/` (no sub-folder path); assets are `icons.js` and `scenes.js` next to the page
 - Enquiry form **and** step-by-step chat assistant that fill the same fields
 - `POST /api/enquiry` endpoint with server-side validation, a hidden honeypot field and rate limiting (5 requests/minute)
-- Enquiries delivered by email via SMTP (works with a Gmail app password)
 - Phone fields accept only digits, spaces, `(`, `)`, `-` and an optional leading `+`, while typing or pasting
-- Feature tests for the redirect, validation, honeypot and email flow
+- `ENQUIRY_URL` is chosen at runtime: `/api/enquiry` at a domain root, `/jun_portfolio/api/enquiry` under the local XAMPP alias, and empty on `*.github.io` (built-in Gmail / email-app / copy fallback)
+- Feature tests for the page, enquiry validation, honeypot and email flow
 
 ## Tech stack
 
 - Laravel 13 (`laravel/framework` 13.x), PHP 8.3+ (tested on PHP 8.4)
 - SQLite (default Laravel 13 database)
-- Vanilla JS + Three.js front end in `public/portfolio/`
+- Vanilla JS + Three.js front end in `public/` ([index.html](public/index.html), [icons.js](public/icons.js), [scenes.js](public/scenes.js))
 
 ## Getting started
 
@@ -41,11 +41,11 @@ Set `APP_URL` in `.env` to the URL you serve the app from, then start it:
 php artisan serve
 ```
 
-Open <http://localhost:8000/portfolio/index.html> when serving from the domain root (with `php artisan serve`, change `ENQUIRY_URL` in `public/portfolio/index.html` to `'/api/enquiry'`).
+Open <http://localhost:8000/>.
 
 ## Email
 
-Enquiries are sent to the address configured in `EnquiryController`. Locally, `.env` can use `MAIL_MAILER=log` so enquiries are only written to `storage/logs/laravel.log`.
+Enquiries are sent to the address configured in `EnquiryController`. Locally, `.env` can use `MAIL_MAILER=log` so enquiries are written to `storage/logs/laravel.log`.
 
 To send real email with Gmail, add an [app password](https://myaccount.google.com/apppasswords) (not your normal password) to `.env` and run `php artisan config:clear`:
 
@@ -61,6 +61,8 @@ MAIL_FROM_NAME="Arjun Portfolio"
 ```
 
 Keep `.env` out of version control — it is already listed in `.gitignore`.
+
+> **Render Free note:** Render blocks outbound SMTP ports (`25`, `465`, `587`) on Free web services, so Gmail SMTP times out there even with correct credentials. On Render Free, send email through an HTTPS email API (port 443) such as Resend, or upgrade the service to a paid instance to use SMTP.
 
 ## API
 
@@ -84,7 +86,7 @@ Request body (JSON):
 - `website` is a honeypot: if filled, the request is silently accepted and nothing is sent
 - Success: `200 {"status":1,"message":"Enquiry sent"}` · Validation error: `422` · Mail failure: `500 {"status":0,"message":"Enquiry could not be sent"}`
 
-## Local XAMPP setup (`http://localhost/jun_portfolio`)
+## Local XAMPP setup (`http://localhost/jun_portfolio/`)
 
 The site is served from the `public/` folder through an Apache alias:
 
@@ -99,26 +101,26 @@ Alias /jun_portfolio "D:/xampp/htdocs/jun_portfolio/public"
 </Directory>
 ```
 
-`public/.htaccess` contains `RewriteBase /jun_portfolio/` for the sub-folder alias, `routes/web.php` redirects `/` to `/portfolio/index.html`, and `ENQUIRY_URL` in `public/portfolio/index.html` points to `/jun_portfolio/api/enquiry`.
+- `routes/web.php` serves `public/index.html` directly at `/` and permanently redirects old `/portfolio` and `/portfolio/index.html` links to `/`.
+- `public/.htaccess` contains `RewriteBase /jun_portfolio/` for the sub-folder alias (the Render image strips that line during build).
+- Apache needs `mod_rewrite` enabled and a restart after editing `httpd.conf`.
 
-Apache needs `mod_rewrite` enabled and a restart after editing `httpd.conf`. If you deploy at a domain root instead, remove `RewriteBase`, set `ENQUIRY_URL` to `/api/enquiry`, and point the web root at `public/`.
+## Deploying
 
-## Deploying the site
+### Render (Docker, full Laravel app)
 
-- **GitHub Pages (automatic):** `.github/workflows/pages.yml` runs on every push to `main` that touches `public/portfolio/**`. It copies `index.html`, `icons.js` and `scenes.js` into a static artifact, switches `ENQUIRY_URL` to `''` (Gmail / mail-app / copy fallback mode) and deploys to <https://arju2406.github.io/jun_portfolio/>.
-- **Full Laravel deployment (with server-side email):** deploy the repository to a PHP 8.3+ host with the web root pointed at `public/`, set the `APP_*`, `DB_*` and `MAIL_*` environment variables (see Email above) and keep `ENQUIRY_URL='/jun_portfolio/api/enquiry'` (or `/api/enquiry` at a domain root).
-- **Render (Docker):** the repo includes a `Dockerfile`, `docker/` (Apache vhost + entrypoint that listens on Render's `$PORT`) and a `render.yaml` Blueprint for a free web service named `jun-portfolio` in the Singapore region.
+Live at <https://jun-portfolio.onrender.com/>. The repo includes:
 
-### Deploying on Render
+- `Dockerfile` — PHP 8.4 + Apache, Laravel extensions, Composer, SQLite migrations; serves `public/` and strips `RewriteBase /jun_portfolio/`
+- `docker/entrypoint.sh` + `docker/apache-vhost.conf` — Apache listens on Render's runtime `$PORT`, `DocumentRoot /var/www/html/public`
+- `render.yaml` — free web service `jun-portfolio` in Singapore, health check `/up`, auto-deploy `main`, production env vars; `APP_KEY` and `MAIL_PASSWORD` are `sync: false` secrets
+- `bootstrap/app.php` trusts Render's proxy headers so HTTPS URLs are generated
 
-1. In the Render Dashboard choose **New → Blueprint** and connect this GitHub repo (or run the Render API / CLI against the repo).
-2. Render reads `render.yaml` and builds the `Dockerfile`. Two secrets are marked `sync: false` and must be provided:
-   - `APP_KEY` — generate with `php artisan key:generate --show`
-   - `MAIL_PASSWORD` — the Gmail app password for `larjun2406@gmail.com`
-3. Deploy. Render serves the app at the service URL (for example `https://jun-portfolio.onrender.com`); set `APP_URL` to that URL in the service's Environment settings.
-4. Check `GET /up` returns 200 and send an enquiry from the live site.
+Render runs `index.html` at `/` and the API at `/api/enquiry`. The service is live with `APP_KEY`, `APP_URL`, `MAIL_PASSWORD` set via the Render API.
 
-The Docker image serves the app at the domain root: it removes `RewriteBase /jun_portfolio/` from `public/.htaccess` and switches `ENQUIRY_URL` to `/api/enquiry` during the build. Runtime settings come from `render.yaml`: `APP_ENV=production`, `APP_DEBUG=false`, cookie sessions, file cache, sync queue, logs to stderr, and Gmail SMTP. Free Render services spin down after idle time and wake on the next request.
+### GitHub Pages (static mirror, automatic)
+
+`.github/workflows/pages.yml` runs on pushes to `main` touching `public/index.html`, `public/icons.js`, `public/scenes.js` or the workflow itself. It copies those three files into a Pages artifact and deploys to <https://arju2406.github.io/jun_portfolio/>. Because the hostname ends in `.github.io`, the page automatically disables the API and uses its built-in **Send with Gmail / Use my email app / Copy enquiry** fallback.
 
 ## Tests
 
@@ -126,15 +128,17 @@ The Docker image serves the app at the domain root: it removes `RewriteBase /jun
 php artisan test
 ```
 
-Covers the root redirect, the enquiry endpoint (valid/optional-email/honeypot/invalid payloads) — 7 tests.
+Covers the root page and old-URL redirect, plus the enquiry endpoint (valid, optional email, honeypot, invalid payloads) — 7 tests.
 
 ## Project structure
 
 ```
 app/Http/Controllers/EnquiryController.php   Enquiry validation + mail
-public/portfolio/index.html                  Portfolio front end (markup, styles, form/chat logic)
-public/portfolio/icons.js, scenes.js         Inline icons and Three.js 3D scenes
+public/index.html                            Portfolio front end (markup, styles, form/chat logic)
+public/icons.js, public/scenes.js            Inline icons and Three.js 3D scenes
 routes/api.php                               POST /api/enquiry
-routes/web.php                               / -> /portfolio/index.html
-tests/Feature/                               Redirect + enquiry feature tests
+routes/web.php                               / serves public/index.html
+tests/Feature/                               Page + enquiry feature tests
+Dockerfile, render.yaml, docker/             Render deployment
+.github/workflows/pages.yml                  GitHub Pages deployment
 ```
