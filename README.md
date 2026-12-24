@@ -2,6 +2,10 @@
 
 Personal portfolio of **Arjun L**, full stack software developer in Chennai: an interactive 3D portfolio front end with an enquiry form and a chat-style enquiry assistant, backed by a Laravel 13 API that emails each enquiry.
 
+**Live site (static front end):** <https://arju2406.github.io/jun_portfolio/>
+
+GitHub Pages only serves static files, so the live site runs the portfolio page in static mode: the enquiry form/chat uses its built-in **Send with Gmail / Use my email app / Copy enquiry** fallback because PHP/Laravel cannot execute on GitHub Pages. The Laravel API version runs locally and on any PHP host.
+
 ## Features
 
 - Interactive 3D portfolio built with Three.js — skills globe, keycap skills and 3D project showcases
@@ -98,6 +102,11 @@ Alias /jun_portfolio "D:/xampp/htdocs/jun_portfolio/public"
 `public/.htaccess` contains `RewriteBase /jun_portfolio/` for the sub-folder alias, `routes/web.php` redirects `/` to `/portfolio/index.html`, and `ENQUIRY_URL` in `public/portfolio/index.html` points to `/jun_portfolio/api/enquiry`.
 
 Apache needs `mod_rewrite` enabled and a restart after editing `httpd.conf`. If you deploy at a domain root instead, remove `RewriteBase`, set `ENQUIRY_URL` to `/api/enquiry`, and point the web root at `public/`.
+
+## Deploying the site
+
+- **GitHub Pages (automatic):** `.github/workflows/pages.yml` runs on every push to `main` that touches `public/portfolio/**`. It copies `index.html`, `icons.js` and `scenes.js` into a static artifact, switches `ENQUIRY_URL` to `''` (Gmail / mail-app / copy fallback mode) and deploys to <https://arju2406.github.io/jun_portfolio/>.
+- **Full Laravel deployment (with server-side email):** deploy the repository to a PHP 8.3+ host (cPanel/VPS or a Laravel-friendly service) with the web root pointed at `public/`, set the `APP_*`, `DB_*` and `MAIL_*` environment variables (see Email above) and keep `ENQUIRY_URL='/jun_portfolio/api/enquiry'` (or `/api/enquiry` at a domain root).
 
 ## Tests
 
