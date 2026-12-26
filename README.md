@@ -123,6 +123,7 @@ Render runs `index.html` at `/` and the API at `/api/enquiry`. The service is li
 Render spins Free web services down after 15 minutes idle. While the container wakes (10–60s) Render's own edge may return **502 Bad Gateway** — before traffic reaches Laravel, so it can't be replaced by an app template. A branded waking page is hosted on GitHub Pages:
 
 - **Waking gateway:** <https://arju2406.github.io/jun_portfolio/wake.html> — shows "Waking up the studio" and pings `/awake.svg` on Render, then redirects automatically once the server is awake (the source is `public/wake.html`; reuse it as the 502 body behind any proxy).
+- **Automatic 502 redirect on the Render URL (returning visitors):** `public/sw.js` is registered from `/` after a successful load. On later visits, if Render answers 502/503/504 or takes longer than 4.5s, the service worker redirects the navigation to the wake page; after `/awake.svg` loads it redirects back to `https://jun-portfolio.onrender.com/`, where the worker lets the 200 page through. First-time visitors (no worker installed yet) still see Render's own 502, so share the waking gateway URL as the entry point if that matters.
 - **Instant mirror (never sleeps):** <https://arju2406.github.io/jun_portfolio/>
 
 To avoid the cold start entirely, upgrade to a paid Render instance or keep the service warm with a scheduled ping to `/up` (note the 750 free instance-hours/month per workspace).
@@ -146,6 +147,7 @@ app/Http/Controllers/EnquiryController.php   Enquiry validation + mail
 public/index.html                            Portfolio front end (markup, styles, form/chat logic)
 public/icons.js, public/scenes.js            Inline icons and Three.js 3D scenes
 public/wake.html, public/awake.svg           Branded "waking server" gateway for Render cold starts
+public/sw.js                                 Service worker: 502 on / -> wake page -> back when 200
 routes/api.php                               POST /api/enquiry
 routes/web.php                               / serves public/index.html
 tests/Feature/                               Page + enquiry feature tests
