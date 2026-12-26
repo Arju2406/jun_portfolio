@@ -7,6 +7,8 @@ on:
       - 'public/index.html'
       - 'public/icons.js'
       - 'public/scenes.js'
+      - 'public/wake.html'
+      - 'public/awake.svg'
       - '.github/workflows/pages.yml'
   workflow_dispatch:
 
@@ -29,7 +31,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp public/index.html public/icons.js public/scenes.js _site/
+          cp public/index.html public/icons.js public/scenes.js public/wake.html public/awake.svg _site/
           # On *.github.io there is no PHP backend, so index.html automatically falls back to
           # "Send with Gmail / Use my email app / Copy enquiry". No build-time rewrite needed.
 

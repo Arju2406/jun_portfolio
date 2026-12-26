@@ -118,9 +118,18 @@ Live at <https://jun-portfolio.onrender.com/>. The repo includes:
 
 Render runs `index.html` at `/` and the API at `/api/enquiry`. The service is live with `APP_KEY`, `APP_URL`, `MAIL_PASSWORD` set via the Render API.
 
+#### Render Free cold starts (502 Bad Gateway)
+
+Render spins Free web services down after 15 minutes idle. While the container wakes (10–60s) Render's own edge may return **502 Bad Gateway** — before traffic reaches Laravel, so it can't be replaced by an app template. A branded waking page is hosted on GitHub Pages:
+
+- **Waking gateway:** <https://arju2406.github.io/jun_portfolio/wake.html> — shows "Waking up the studio" and pings `/awake.svg` on Render, then redirects automatically once the server is awake (the source is `public/wake.html`; reuse it as the 502 body behind any proxy).
+- **Instant mirror (never sleeps):** <https://arju2406.github.io/jun_portfolio/>
+
+To avoid the cold start entirely, upgrade to a paid Render instance or keep the service warm with a scheduled ping to `/up` (note the 750 free instance-hours/month per workspace).
+
 ### GitHub Pages (static mirror, automatic)
 
-`.github/workflows/pages.yml` runs on pushes to `main` touching `public/index.html`, `public/icons.js`, `public/scenes.js` or the workflow itself. It copies those three files into a Pages artifact and deploys to <https://arju2406.github.io/jun_portfolio/>. Because the hostname ends in `.github.io`, the page automatically disables the API and uses its built-in **Send with Gmail / Use my email app / Copy enquiry** fallback.
+`.github/workflows/pages.yml` runs on pushes to `main` touching `public/index.html`, `public/icons.js`, `public/scenes.js`, `public/wake.html`, `public/awake.svg` or the workflow itself. It copies those files into a Pages artifact and deploys to <https://arju2406.github.io/jun_portfolio/>. Because the hostname ends in `.github.io`, the page automatically disables the API and uses its built-in **Send with Gmail / Use my email app / Copy enquiry** fallback.
 
 ## Tests
 
@@ -136,6 +145,7 @@ Covers the root page and old-URL redirect, plus the enquiry endpoint (valid, opt
 app/Http/Controllers/EnquiryController.php   Enquiry validation + mail
 public/index.html                            Portfolio front end (markup, styles, form/chat logic)
 public/icons.js, public/scenes.js            Inline icons and Three.js 3D scenes
+public/wake.html, public/awake.svg           Branded "waking server" gateway for Render cold starts
 routes/api.php                               POST /api/enquiry
 routes/web.php                               / serves public/index.html
 tests/Feature/                               Page + enquiry feature tests

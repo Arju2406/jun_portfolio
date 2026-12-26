@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Waking up · Arjun L</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2a0512">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Figtree:wght@400;500;600;700&display=swap">
+<noscript><meta http-equiv="refresh" content="6"></noscript>
+<style>
+:root{color-scheme:dark;--wine:#3f0a1d;--deep:#2a0512;--ivory:#fdf4e4;--sand:#f3e2c4;--gold:#f2a922;--teal:#0d5a5e;--soft:#d9bfaa}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(1100px 620px at 18% -10%,#5d152f 0%,var(--wine) 42%,var(--deep) 100%);color:var(--ivory);font:16px/1.55 Figtree,system-ui,sans-serif;display:grid;place-items:center;padding:24px;min-height:100dvh}
+main{position:relative;width:min(600px,100%);background:linear-gradient(180deg,#47112599,#2c0613ee);border:1px solid #f2a92266;border-radius:28px;padding:44px 36px 36px;text-align:center;box-shadow:0 34px 90px -20px #070005cc,0 0 0 1px #ffffff0d inset,0 1px 0 #f2a92233 inset;overflow:hidden}
+main::before{content:"";position:absolute;inset:-1px;pointer-events:none;background:radial-gradient(420px 180px at 50% 0%,#f2a92226,transparent 70%)}
+.crest{width:62px;height:62px;margin:0 auto 20px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;font:700 22px/1 "Bodoni Moda",Georgia,serif;letter-spacing:.5px;color:var(--gold);background:#2a0512aa;box-shadow:0 0 0 6px #f2a92214}
+.eyebrow{margin:0 0 10px;font:700 12px/1 Figtree,system-ui,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+h1{margin:0;font:700 clamp(32px,6.4vw,46px)/1.08 "Bodoni Moda",Didot,Georgia,serif;color:var(--ivory);text-wrap:balance}
+p.lead{margin:14px auto 0;max-width:44ch;color:var(--sand);font-size:17px}
+.ring{width:58px;height:58px;margin:28px auto 14px;border-radius:50%;border:4px solid #f2a9222e;border-top-color:var(--gold);animation:spin 1.05s linear infinite;position:relative}
+.ring::after{content:"";position:absolute;inset:9px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffdf98,var(--gold) 60%,#c97f10);opacity:.9;animation:pulse 1.6s ease-in-out infinite}
+.ring.ok{border-color:var(--teal);animation:none}
+.ring.ok::after{background:var(--teal);animation:none;opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{transform:scale(.82);opacity:.65}}
+#status{margin:0;font-weight:600;font-size:17px;color:var(--ivory);min-height:1.5em}
+#elapsed{display:block;margin-top:4px;font-size:13px;color:#e4cba9aa;letter-spacing:.04em;min-height:1.4em}
+#hint{margin:12px auto 0;max-width:42ch;font-size:14px;color:#e4cba9cc;min-height:2.8em}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:99px;font:700 15px/1 Figtree,system-ui,sans-serif;text-decoration:none;transition:transform .18s,background .18s,color .18s;border:2px solid var(--gold)}
+.btn.solid{background:var(--gold);color:var(--deep)}
+.btn.ghost{color:var(--ivory)}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost:hover{background:var(--gold);color:var(--deep)}
+.foot{margin:24px 0 0;padding-top:16px;border-top:1px solid #f2a92226;font-size:13px;color:#e4cba9aa}
+.foot a{color:var(--gold);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+@media (max-width:520px){main{padding:36px 22px 28px}.actions{flex-direction:column}.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.ring,.ring::after{animation:none}}
+</style>
+</head>
+<body>
+<main>
+  <div class="crest" aria-hidden="true">AL</div>
+  <p class="eyebrow">Arjun L · Portfolio</p>
+  <h1>Waking up the studio</h1>
+  <p class="lead">This site runs on a free server that rests when nobody visits. It's starting up now — this usually takes 10–30 seconds.</p>
+  <div class="ring" role="img" aria-label="Waking the server"></div>
+  <p id="status" role="status" aria-live="polite">Contacting the server…</p>
+  <span id="elapsed" aria-hidden="true"></span>
+  <p id="hint"></p>
+  <div class="actions">
+    <a class="btn solid" href="https://jun-portfolio.onrender.com/">Open now</a>
+    <a class="btn ghost" href="./">Instant mirror</a>
+  </div>
+  <p class="foot">No need to refresh — you'll be taken to <a href="https://jun-portfolio.onrender.com/">jun-portfolio.onrender.com</a> as soon as it's ready. The <a href="./">GitHub Pages mirror</a> loads instantly and never sleeps.</p>
+</main>
+<script>
+(() => {
+  const TARGET = 'https://jun-portfolio.onrender.com/';
+  const PING = TARGET + 'awake.svg?t=';
+  const statusEl = document.querySelector('#status');
+  const hintEl = document.querySelector('#hint');
+  const elapsedEl = document.querySelector('#elapsed');
+  const ring = document.querySelector('.ring');
+  const started = performance.now();
+  let attempt = 0, awake = false;
+
+  const clock = setInterval(() => {
+    const s = Math.floor((performance.now() - started) / 1000);
+    elapsedEl.textContent = s + 's';
+    if (s >= 35) hintEl.textContent = 'Free servers can take up to a minute to wake. Prefer not to wait? Open the instant mirror below.';
+  }, 500);
+
+  const pingOnce = () => new Promise(resolve => {
+    const im = new Image();
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      im.onload = im.onerror = null;
+      if (!ok) im.src = '';
+      resolve(ok);
+    };
+    im.onload = () => finish(true);
+    im.onerror = () => finish(false);
+    setTimeout(() => finish(false), 5000);
+    im.src = PING + Date.now() + '-' + (++attempt);
+  });
+
+  (async () => {
+    while (!awake) {
+      const ok = await pingOnce();
+      if (ok) {
+        awake = true;
+        clearInterval(clock);
+        statusEl.textContent = 'Server is awake — opening the portfolio…';
+        ring.classList.add('ok');
+        elapsedEl.textContent = '';
+        hintEl.textContent = '';
+        setTimeout(() => location.replace(TARGET), 400);
+        return;
+      }
+      statusEl.textContent = 'Server is still starting…';
+      elapsedEl.textContent = Math.floor((performance.now() - started) / 1000) + 's';
+      await new Promise(r => setTimeout(r, 1600));
+    }
+  })();
+})();
+</script>
+</body>
+</html>
